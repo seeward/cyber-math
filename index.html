@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Cyber-Math</title>
+    <style>
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            border: 2px solid #0f0;
+        }
+        #challenge-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none; /* Initially hidden */
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: rgba(10, 25, 47, 0.85);
+            border: 1px solid #0ff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            width: 400px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: #0f0;
+        }
+        .modal-content h2 {
+            text-align: center;
+            color: #0ff;
+            text-transform: uppercase;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f0;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #0f0;
+            color: #0f0;
+            box-sizing: border-box;
+        }
+        #challenge-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0ff;
+            border: none;
+            color: #000;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #feedback {
+            margin-top: 15px;
+            text-align: center;
+            color: #f00;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="challenge-modal">
+        <div class="modal-content">
+            <h2 id="shape-name">Challenge</h2>
+            <div id="shape-view" style="height: 150px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; background: #000;">
+                <!-- 3D shape will be rendered here -->
+            </div>
+            <form id="challenge-form">
+                <div class="input-group">
+                    <label for="area">Area</label>
+                    <input type="text" id="area" name="area" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="perimeter">Perimeter / Surface Area</label>
+                    <input type="text" id="perimeter" name="perimeter" autocomplete="off">
+                </div>
+                <div class="input-group" id="volume-group" style="display: none;">
+                    <label for="volume">Volume</label>
+                    <input type="text" id="volume" name="volume" autocomplete="off">
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="feedback"></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="levels.js"></script>
+    <script src="shape-renderer.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
